@@ -166,6 +166,21 @@ vivado -mode batch -source synth_transformer.tcl
 
 Review the generated utilization and timing reports to evaluate resource usage and critical paths. Synthesis results depend on the target FPGA, clock constraint, and tool settings.
 
+## Run it on a cloud FPGA
+
+The [`mrg/`](mrg/README.md) folder runs the block on a real Lattice ECP5 board from [Manhattan Reasoning Gym](https://pypi.org/project/manhattan-reasoning-gym/) (`mrg`), using the open yosys/nextpnr toolchain:
+
+```bash
+pip install manhattan-reasoning-gym     # needs Python 3.12+ and Docker
+./mrg/make_verilog.sh                   # SystemVerilog -> one Verilog file, with a Wishbone wrapper
+./mrg/check_wrapper.sh                  # optional: simulate it against the original RTL
+mrg login
+mrg run mrg/app.py                      # build, program a board, run two cases and check Z8
+mrg reset                               # free the board
+```
+
+On a board the block gives the same Z8 as the RTL simulation, in 2,539 cycles (50.8 µs at 50 MHz). [`mrg/README.md`](mrg/README.md) has the register map and the details.
+
 ## Tools and technologies
 
 | Tool / technology | Application |
